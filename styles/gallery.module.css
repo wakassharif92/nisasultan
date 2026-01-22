@@ -1,0 +1,431 @@
+.container {
+  min-height: 100vh;
+  background: #f9fafb;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.logoContainer {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  cursor: pointer;
+}
+
+.logo {
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.header {
+  text-align: center;
+  margin-top: 140px;
+  margin-bottom: 3rem;
+  z-index: 50;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.highlight {
+  display: inline-block;
+  background: linear-gradient(135deg, #000000 0%, #333333 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 3D Carousel Container */
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  margin-top: 2rem;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.carouselItem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 380px;
+  transform-origin: center;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  background: #fff;
+  cursor: pointer;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.imageWrapper:hover .image {
+  transform: scale(1.05);
+}
+
+/* Position 0 - Center (Active) */
+.position0 {
+  transform: translate(-50%, -50%) translateZ(0) scale(1.1);
+  opacity: 1;
+  z-index: 10 !important;
+}
+
+/* Position 1 - Right close */
+.position1 {
+  transform: translate(-20%, -50%) translateX(200px) translateZ(-100px)
+    rotateY(-25deg) scale(0.9);
+  opacity: 0.9;
+}
+
+/* Position 2 - Right far */
+.position2 {
+  transform: translate(10%, -50%) translateX(350px) translateZ(-200px)
+    rotateY(-35deg) scale(0.75);
+  opacity: 0.7;
+}
+
+/* Position 3 - Right very far */
+.position3 {
+  transform: translate(30%, -50%) translateX(450px) translateZ(-300px)
+    rotateY(-40deg) scale(0.6);
+  opacity: 0.4;
+}
+
+/* Position 4 - Far right (hidden) */
+.position4 {
+  transform: translate(50%, -50%) translateX(500px) translateZ(-350px)
+    rotateY(-45deg) scale(0.5);
+  opacity: 0.2;
+}
+
+/* Position 5 - Far left (hidden) */
+.position5 {
+  transform: translate(-150%, -50%) translateX(-500px) translateZ(-350px)
+    rotateY(45deg) scale(0.5);
+  opacity: 0.2;
+}
+
+/* Position 6 - Left very far */
+.position6 {
+  transform: translate(-130%, -50%) translateX(-450px) translateZ(-300px)
+    rotateY(40deg) scale(0.6);
+  opacity: 0.4;
+}
+
+/* Position 7 - Left far */
+.position7 {
+  transform: translate(-110%, -50%) translateX(-350px) translateZ(-200px)
+    rotateY(35deg) scale(0.75);
+  opacity: 0.7;
+}
+
+/* Position 8 - Left close (wraps from position 7) */
+.position8 {
+  transform: translate(-80%, -50%) translateX(-200px) translateZ(-100px)
+    rotateY(25deg) scale(0.9);
+  opacity: 0.9;
+}
+
+/* Navigation Buttons */
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #1a1a1a;
+  color: #1a1a1a;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.navButton:hover {
+  background: #1a1a1a;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+}
+
+.navPrev {
+  left: 5%;
+}
+
+.navNext {
+  right: 5%;
+}
+
+/* Annotation */
+.annotation {
+  position: absolute;
+  top: 180px;
+  right: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 50;
+}
+
+.annotationText {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 1.2rem;
+  color: #1a1a1a;
+  font-style: italic;
+  transform: rotate(-5deg);
+}
+
+.curvedArrow {
+  width: 100px;
+  height: 60px;
+  color: #1a1a1a;
+  transform: rotate(10deg);
+}
+
+/* Lightbox */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1.5rem;
+}
+
+.lightboxContent {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  width: 100%;
+  background: #111;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #111;
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  z-index: 5;
+}
+
+.lightboxClose:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.lightboxClose:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.lightboxImageWrapper {
+  position: relative;
+  width: 100%;
+  height: min(80vh, 70vw);
+  background: #000;
+}
+
+.lightboxImage {
+  object-fit: contain;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .carouselContainer {
+    height: 400px;
+  }
+
+  .carouselItem {
+    width: 220px;
+    height: 300px;
+  }
+
+  .position1 {
+    transform: translate(-20%, -50%) translateX(150px) translateZ(-80px)
+      rotateY(-20deg) scale(0.85);
+  }
+
+  .position2 {
+    transform: translate(10%, -50%) translateX(250px) translateZ(-150px)
+      rotateY(-30deg) scale(0.7);
+  }
+
+  .position7 {
+    transform: translate(-110%, -50%) translateX(-250px) translateZ(-150px)
+      rotateY(30deg) scale(0.7);
+  }
+
+  .position8 {
+    transform: translate(-80%, -50%) translateX(-150px) translateZ(-80px)
+      rotateY(20deg) scale(0.85);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    margin-top: 120px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .carouselContainer {
+    height: 350px;
+  }
+
+  .carouselItem {
+    width: 180px;
+    height: 250px;
+  }
+
+  .navButton {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+
+  .annotation {
+    top: 140px;
+    right: 5%;
+  }
+
+  .annotationText {
+    font-size: 1rem;
+  }
+
+  .curvedArrow {
+    width: 80px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .carouselContainer {
+    height: 300px;
+  }
+
+  .carouselItem {
+    width: 150px;
+    height: 220px;
+  }
+
+  .position0 {
+    transform: translate(-50%, -50%) translateZ(0) scale(1);
+  }
+
+  .position1 {
+    transform: translate(-20%, -50%) translateX(100px) translateZ(-60px)
+      rotateY(-15deg) scale(0.8);
+  }
+
+  .position2 {
+    transform: translate(10%, -50%) translateX(180px) translateZ(-120px)
+      rotateY(-25deg) scale(0.65);
+  }
+
+  .position7 {
+    transform: translate(-110%, -50%) translateX(-180px) translateZ(-120px)
+      rotateY(25deg) scale(0.65);
+  }
+
+  .position8 {
+    transform: translate(-80%, -50%) translateX(-100px) translateZ(-60px)
+      rotateY(15deg) scale(0.8);
+  }
+
+  .navPrev {
+    left: 2%;
+  }
+
+  .navNext {
+    right: 2%;
+  }
+}

@@ -1,0 +1,304 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.logoContainer {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.getDirectionBtn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 30;
+  padding: 14px 28px;
+  border-radius: 50px;
+  background: linear-gradient(to bottom, #ffffff, #d9d9d9);
+  color: #333333;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.directionIcon {
+  width: 18px;
+  height: 18px;
+  stroke: #333333;
+}
+
+.getDirectionBtn:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 3px 6px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+.imagesWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all 1s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  z-index: 10;
+}
+
+.slide.slideTop {
+  opacity: 0;
+  transform: translateY(-100%);
+  z-index: 5;
+}
+
+.slide.slideBottom {
+  opacity: 0;
+  transform: translateY(100%);
+  z-index: 5;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  padding: 40px 20px 30px;
+  text-align: center;
+  z-index: 5;
+}
+
+.branchName {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0;
+  text-transform: capitalize;
+  letter-spacing: 2px;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scrollArrow {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounce 2s infinite;
+}
+
+.arrowIcon {
+  width: 40px;
+  height: 40px;
+  color: white;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+.scrollArrow:hover .arrowIcon {
+  color: #ffd700;
+  transition: color 0.3s ease;
+}
+
+.scrollArrow:hover {
+  animation: none;
+}
+
+.progressIndicator {
+  position: fixed;
+  left: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  z-index: 20;
+  height: auto;
+  justify-content: center;
+  align-items: center;
+}
+
+.progressItemWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  gap: 15px;
+  height: 60px;
+}
+
+.progressCircle {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  background-color: transparent;
+  position: relative;
+  z-index: 2;
+  transition: all 0.6s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activeCircle {
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.circleFill {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: white;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.progressLabel {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: left;
+  width: 120px;
+  white-space: nowrap;
+  transition: color 0.6s ease;
+  text-transform: capitalize;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.progressItemWrapper:has(.activeCircle) .progressLabel {
+  color: white;
+  font-weight: bold;
+}
+
+.progressLine {
+  display: none;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .branchName {
+    font-size: 1.8rem;
+  }
+
+  .overlay {
+    padding: 20px 15px 20px;
+  }
+
+  .scrollArrow {
+    bottom: 30px;
+  }
+
+  .arrowIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .indicators {
+    bottom: 80px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .activeDot {
+    width: 14px;
+    height: 14px;
+  }
+}

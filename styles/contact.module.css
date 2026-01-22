@@ -1,0 +1,233 @@
+.formCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.submitBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.submitBtn:hover {
+  background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Career Page Specific Styles */
+.whyJoinSection {
+  margin-top: 3rem;
+}
+
+.sectionTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f7f3eb;
+  margin-bottom: 1.5rem;
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.accordionItem {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordionButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: transparent;
+  border: none;
+  color: #f7f3eb;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.accordionButton:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.accordionButton.expanded {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.accordionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #c69b6d;
+  flex-shrink: 0;
+}
+
+.accordionContent {
+  padding: 0 1.5rem 1.25rem 3.5rem;
+  color: #d0c7be;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.phoneContainer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.countryCode {
+  width: 80px;
+  padding: 0.875rem 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.75rem;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.countryCode:focus {
+  outline: none;
+  border-color: #c69b6d;
+  box-shadow: 0 0 0 3px rgba(198, 155, 109, 0.1);
+}
+
+.phoneInput {
+  flex: 1;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.phoneInput:focus {
+  outline: none;
+  border-color: #c69b6d;
+  box-shadow: 0 0 0 3px rgba(198, 155, 109, 0.1);
+}
+
+.uploadSection {
+  margin-top: 0.5rem;
+}
+
+.uploadLabel {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.uploadBox {
+  border: 2px dashed rgba(0, 0, 0, 0.15);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.uploadBox:hover {
+  border-color: #c69b6d;
+  background: rgba(198, 155, 109, 0.05);
+}
+
+.uploadIcon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.uploadText {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0;
+}
+
+.fileInput {
+  display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .formCard {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .formCard {
+    padding: 1.5rem;
+  }
+
+  .accordionContent {
+    padding: 0 1rem 1rem 3rem;
+  }
+
+  .phoneContainer {
+    flex-direction: column;
+  }
+
+  .countryCode {
+    width: 100%;
+  }
+}
+
+
+.formCard input::placeholder,
+.formCard textarea::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
