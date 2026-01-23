@@ -313,7 +313,9 @@ export default function Home() {
         <button
           aria-label="Toggle menu"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="fixed top-4 left-4 z-50 md:hidden grid h-10 w-10 place-items-center rounded-full bg-gradient-to-b from-[#ffffff] to-[#d9d9d9] text-gray-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_3px_6px_rgba(0,0,0,0.25)] transition-all duration-300"
+          className={`fixed top-4 left-4 z-50 md:hidden grid h-10 w-10 place-items-center rounded-full bg-gradient-to-b from-[#ffffff] to-[#d9d9d9] text-gray-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_3px_6px_rgba(0,0,0,0.25)] transition-all duration-300 ${
+            menuOpen ? "opacity-0 invisible" : "opacity-100 visible"
+          }`}
         >
           <Icon name="menu" />
         </button>
@@ -321,7 +323,9 @@ export default function Home() {
         {/* Mobile Order Now button - Fixed at top right */}
         <Link
           href="/menu"
-          className="fixed top-4 right-4 z-50 md:hidden rounded-full bg-gradient-to-b from-[#ffffff] to-[#d9d9d9] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-gray-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_3px_6px_rgba(0,0,0,0.25)] transition-all duration-300"
+          className={`fixed top-4 right-4 z-50 md:hidden rounded-full bg-gradient-to-b from-[#ffffff] to-[#d9d9d9] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-gray-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_3px_6px_rgba(0,0,0,0.25)] transition-all duration-300 ${
+            menuOpen ? "opacity-0 invisible" : "opacity-100 visible"
+          }`}
         >
           Order Now
         </Link>

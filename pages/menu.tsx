@@ -3,38 +3,230 @@ import Image from "next/image";
 import Link from "next/link";
 import CartIcon from "../components/CartIcon";
 
-const featuredDishes = [
+type Dish = {
+  name: string;
+  price: string;
+  rating: string;
+  image: string;
+  description: string;
+};
+
+const mezzeDishes: Dish[] = [
   {
-    name: "Must Explain",
-    price: "$15.00",
-    rating: "3.8",
-    image: "/menu/turkish-mezze/1.png",
+    name: "Hummus",
+    price: "$8.99",
+    rating: "4.6",
+    image: "/menu/turkish-mezze/sample-1.png",
     description:
-      "A bright tomato-forward mezze with herbs and a hint of spice, perfect with warm bread.",
+      "Creamy chickpea dip blended with tahini, lemon juice, and garlic. A beloved Mediterranean classic.",
   },
   {
-    name: "Must Explain",
-    price: "$25.00",
-    rating: "4.2",
-    image: "/menu/turkish-mezze/1.png",
+    name: "Muhammara",
+    price: "$9.99",
+    rating: "4.4",
+    image: "/menu/turkish-mezze/sample-1.png",
     description:
-      "Char-grilled flavors layered with creamy notes for a hearty starter or side to mains.",
+      "Roasted red peppers and walnuts pureed with pomegranate molasses and spices for a vibrant starter.",
   },
   {
-    name: "Must Explain",
-    price: "$25.00",
+    name: "Baba Ganoush",
+    price: "$9.50",
+    rating: "4.5",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Smoky roasted eggplant blended with tahini and herbs. An authentic Mediterranean treasure.",
+  },
+  {
+    name: "Tabbouleh",
+    price: "$10.99",
+    rating: "4.7",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Fresh parsley, tomatoes, and bulgur with lemon-olive dressing. Light and herbaceous.",
+  },
+];
+
+const donerDishes: Dish[] = [
+  {
+    name: "Doner Kebab Wrap",
+    price: "$12.50",
+    rating: "4.6",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Slow-roasted beef and lamb with tomato, onion, and tahini garlic sauce in lavash.",
+  },
+  {
+    name: "Adana Burger",
+    price: "$13.99",
     rating: "4.5",
     image: "/menu/turkish-mezze/1.png",
     description:
-      "Smoky peppers, fresh herbs, and olive oil come together in this balanced mezze pick.",
+      "Char-grilled minced lamb patty with pickled onions, tomato relish, and labneh spread.",
   },
   {
-    name: "Must Explain",
-    price: "$15.00",
+    name: "Falafel Wrap",
+    price: "$11.25",
+    rating: "4.4",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Crispy chickpea falafel, shredded lettuce, tomato, and tahini in warm pita bread.",
+  },
+];
+
+const pideDishes: Dish[] = [
+  {
+    name: "Lahmacun",
+    price: "$14.50",
+    rating: "4.7",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Thin-crust Turkish flatbread topped with spiced minced lamb, herbs, and lemon.",
+  },
+  {
+    name: "Sucuk Pide",
+    price: "$15.99",
+    rating: "4.6",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Boat-shaped pide with Turkish beef sausage, kasseri cheese, and peppers.",
+  },
+  {
+    name: "Spinach & Feta Pide",
+    price: "$13.75",
+    rating: "4.5",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Wood-fired dough filled with spinach, feta, dill, and a drizzle of olive oil.",
+  },
+];
+
+const bbqDishes: Dish[] = [
+  {
+    name: "Adana Kebab",
+    price: "$18.99",
     rating: "4.8",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Hand-minced spicy lamb skewers, fire-grilled and served with lavash and sumac onions.",
+  },
+  {
+    name: "Chicken Shish",
+    price: "$17.50",
+    rating: "4.6",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Marinated chicken cubes grilled over charcoal with peppers and onions.",
+  },
+  {
+    name: "Mixed Grill",
+    price: "$24.99",
+    rating: "4.7",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Chef's selection of lamb, chicken, and kofta skewers with grilled vegetables.",
+  },
+];
+
+const dessertDishes: Dish[] = [
+  {
+    name: "Baklava",
+    price: "$7.50",
+    rating: "4.9",
     image: "/menu/turkish-mezze/1.png",
     description:
-      "A zesty, crunchy mix with citrus notes—ideal alongside kebabs or as a stand-alone bite.",
+      "Buttery layers of phyllo with pistachios, baked crisp and soaked in light syrup.",
+  },
+  {
+    name: "Kunefe",
+    price: "$8.99",
+    rating: "4.8",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Shredded pastry baked with sweet cheese, finished with syrup and crushed pistachios.",
+  },
+  {
+    name: "Rice Pudding",
+    price: "$6.25",
+    rating: "4.6",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description: "Creamy oven-baked sütlaç with vanilla and a caramelized top.",
+  },
+];
+
+const addonDishes: Dish[] = [
+  {
+    name: "Garlic Labneh",
+    price: "$3.50",
+    rating: "4.5",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description: "Thick strained yogurt with roasted garlic and olive oil.",
+  },
+  {
+    name: "Ezme Salad",
+    price: "$4.25",
+    rating: "4.4",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Finely chopped tomatoes, peppers, and herbs with pomegranate molasses.",
+  },
+  {
+    name: "Pide Bread Basket",
+    price: "$3.99",
+    rating: "4.6",
+    image: "/menu/turkish-mezze/1.png",
+    description:
+      "Warm house-baked Turkish bread with sesame and nigella seeds.",
+  },
+];
+
+const hotDrinkDishes: Dish[] = [
+  {
+    name: "Turkish Tea",
+    price: "$3.00",
+    rating: "4.7",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description: "Strong black tea served traditional style in tulip glasses.",
+  },
+  {
+    name: "Turkish Coffee",
+    price: "$3.75",
+    rating: "4.8",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Finely ground coffee brewed over heat for a rich, aromatic cup.",
+  },
+  {
+    name: "Sahlep",
+    price: "$4.50",
+    rating: "4.5",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Warm milk drink with orchid root, cinnamon, and a creamy finish.",
+  },
+];
+
+const coldDrinkDishes: Dish[] = [
+  {
+    name: "Ayran",
+    price: "$3.25",
+    rating: "4.6",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description: "Cold salted yogurt drink, lightly frothed and refreshing.",
+  },
+  {
+    name: "Pomegranate Fizz",
+    price: "$4.50",
+    rating: "4.4",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description: "Sparkling water with pomegranate syrup, mint, and lemon.",
+  },
+  {
+    name: "Mint Lemonade",
+    price: "$4.25",
+    rating: "4.5",
+    image: "/menu/turkish-mezze/sample-1.png",
+    description:
+      "Fresh lemon juice, muddled mint, and a touch of honey over ice.",
   },
 ];
 
@@ -49,37 +241,77 @@ const categories = [
   "Cold Drinks",
 ];
 
-const categoryDishes: Record<string, typeof featuredDishes> = {
-  "Turkish Mezze / Appetizers": featuredDishes,
-  "Doner Rollers & Burgers": featuredDishes,
-  "Turkish Pide / Pizza": featuredDishes,
-  "Turkish BBQ & Broast": featuredDishes,
-  Desserts: featuredDishes,
-  "Add-ons": featuredDishes,
-  "Hot Drinks": featuredDishes,
-  "Cold Drinks": featuredDishes,
+const categoryDishes: Record<string, Dish[]> = {
+  "Turkish Mezze / Appetizers": mezzeDishes,
+  "Doner Rollers & Burgers": donerDishes,
+  "Turkish Pide / Pizza": pideDishes,
+  "Turkish BBQ & Broast": bbqDishes,
+  Desserts: dessertDishes,
+  "Add-ons": addonDishes,
+  "Hot Drinks": hotDrinkDishes,
+  "Cold Drinks": coldDrinkDishes,
 };
 
 export default function MenuPage() {
   const [activeCategory, setActiveCategory] = useState(categories[0]);
   const activeIndex = Math.max(categories.indexOf(activeCategory), 0);
-  const [selectedDish, setSelectedDish] = useState(featuredDishes[0]);
+  const [selectedDish, setSelectedDish] = useState<Dish>(
+    categoryDishes[categories[0]][0],
+  );
   const [animationKey, setAnimationKey] = useState(0);
+  const tabsRef = React.useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
-  const handleDishSelection = (dish: (typeof featuredDishes)[0]) => {
+  const checkScroll = () => {
+    if (tabsRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = tabsRef.current;
+      setCanScrollLeft(scrollLeft > 0);
+      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+    }
+  };
+
+  React.useEffect(() => {
+    checkScroll();
+    const tabsElement = tabsRef.current;
+    if (tabsElement) {
+      tabsElement.addEventListener("scroll", checkScroll);
+      window.addEventListener("resize", checkScroll);
+      return () => {
+        tabsElement.removeEventListener("scroll", checkScroll);
+        window.removeEventListener("resize", checkScroll);
+      };
+    }
+  }, []);
+
+  const handleDishSelection = (dish: Dish) => {
     setSelectedDish(dish);
     setAnimationKey((prev) => prev + 1);
   };
 
   const handleCategoryChange = (cat: string) => {
     setActiveCategory(cat);
-    const categoryDishList = categoryDishes[cat] || featuredDishes;
+    const categoryDishList = categoryDishes[cat] || mezzeDishes;
     setSelectedDish(categoryDishList[0]);
     setAnimationKey((prev) => prev + 1);
   };
 
+  const scroll = (direction: "left" | "right") => {
+    if (tabsRef.current) {
+      const scrollAmount = 400;
+      tabsRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+      setTimeout(checkScroll, 300);
+    }
+  };
+
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gray-50">
+    <div
+      className="relative min-h-screen overflow-hidden bg-gray-50"
+      style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+    >
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-gray-100/30 blur-3xl" />
@@ -88,10 +320,31 @@ export default function MenuPage() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12">
-        {/* Centered Logo at Top */}
-        <div className="flex justify-center pt-2 pb-6">
-          <Link href="/" className="relative h-50 w-50 sm:h-28 sm:w-28">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-4 sm:px-8 lg:px-12">
+        {/* Header with Back, Logo, and Cart in same row */}
+        <div className="flex items-start justify-between mb-3 gap-0">
+          {/* Back to home */}
+          <Link
+            href="/"
+            className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-full bg-white text-gray-900 shadow-md transition hover:shadow-lg"
+          >
+            <svg
+              className="block h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
+          </Link>
+
+          {/* Centered Logo */}
+          <Link href="/" className="relative h-35 w-35 ">
             <Image
               src="/ns-logo3.png"
               alt="Nisa Sultan Logo"
@@ -99,55 +352,100 @@ export default function MenuPage() {
               className="object-contain"
             />
           </Link>
+
+          {/* Cart */}
+          <Link
+            href="/menu"
+            className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-full bg-white text-gray-900 shadow-md transition hover:shadow-lg"
+            aria-label="View cart"
+          >
+            <CartIcon />
+          </Link>
         </div>
 
-        {/* Category Tabs */}
-        <div className="relative z-20 mb-10 flex flex-nowrap gap-3 overflow-x-auto rounded-2xl bg-white/70 p-4 shadow-sm backdrop-blur sm:flex-wrap sm:overflow-visible">
-          {categories.map((cat, idx) => (
-            <button
-              key={cat}
-              onClick={() => handleCategoryChange(cat)}
-              className={`cursor-pointer whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition sm:whitespace-normal ${
-                cat === activeCategory
-                  ? "bg-white text-gray-900 shadow"
-                  : "text-gray-600 hover:bg-white"
-              }`}
+        {/* Category Tabs Navigation */}
+        <div className="relative z-20 mb-10 w-full flex items-center gap-4">
+          {/* Left Arrow */}
+          <button
+            onClick={() => scroll("left")}
+            className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-full bg-white text-gray-900 shadow-md transition hover:shadow-lg ${
+              canScrollLeft
+                ? "opacity-100 pointer-events-auto"
+                : "opacity-0 pointer-events-none"
+            }`}
+            aria-label="Scroll tabs left"
+          >
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              {cat}
-            </button>
-          ))}
-        </div>
-        {/* Item Detail */}
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          {/* Left Content */}
-          <div className="relative z-10 overflow-hidden">
-            <div key={animationKey} className="animate-slideInLeft">
-              <h1 className="mt-6 text-5xl font-bold leading-tight text-gray-900 sm:text-6xl lg:text-7xl">
-                {selectedDish.name}
-              </h1>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-gray-600">
-                {selectedDish.description}
-              </p>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </button>
 
-              {/* Price */}
-              <div className="mt-8 flex items-center gap-3">
-                <span className="text-3xl font-bold text-gray-900">
-                  {selectedDish.price}
-                </span>
-              </div>
-
-              {/* Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button className="rounded-lg bg-gradient-to-r from-[#c94a5a] to-[#a93d4d] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white shadow-lg transition hover:shadow-xl">
-                  Add to Cart
+          {/* Tabs Container */}
+          <div
+            ref={tabsRef}
+            className="flex-1 flex flex-nowrap gap-8 overflow-hidden border-b border-gray-200"
+          >
+            {categories.map((cat, idx) => {
+              const dishCount = categoryDishes[cat]?.length || 0;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`cursor-pointer whitespace-nowrap py-3 text-sm font-medium transition relative ${
+                    cat === activeCategory
+                      ? "text-gray-900"
+                      : "text-gray-500 hover:text-gray-700"
+                  }`}
+                >
+                  {cat.split(" / ")[0]} ({dishCount})
+                  {cat === activeCategory && (
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
+                  )}
                 </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
 
-          {/* Right Content - Hero Image */}
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="relative h-[400px] w-[400px] overflow-hidden sm:h-[450px] sm:w-[450px]">
+          {/* Right Arrow */}
+          <button
+            onClick={() => scroll("right")}
+            className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-full bg-white text-gray-900 shadow-md transition hover:shadow-lg ${
+              canScrollRight
+                ? "opacity-100 pointer-events-auto"
+                : "opacity-0 pointer-events-none"
+            }`}
+            aria-label="Scroll tabs right"
+          >
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+        </div>
+        {/* Item Detail */}
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:grid-rows-1 grid-rows-2">
+          {/* Right Content - Hero Image (Mobile: Top, Desktop: Right) */}
+          <div className="relative flex justify-center lg:justify-end order-first lg:order-last">
+            <div className="relative h-[300px] w-[300px] overflow-hidden sm:h-[400px] sm:w-[400px] lg:h-[400px] lg:w-[400px] lg:sm:h-[450px] lg:sm:w-[450px]">
               {/* Main dish image */}
               <div
                 key={animationKey + 1000}
@@ -164,6 +462,35 @@ export default function MenuPage() {
               </div>
             </div>
           </div>
+
+          {/* Left Content (Mobile: Bottom, Desktop: Left) */}
+          <div className="relative z-10 overflow-hidden order-last lg:order-first">
+            <div key={animationKey} className="animate-slideInLeft">
+              <h1
+                className="mt-6 text-5xl font-bold leading-tight text-gray-900 sm:text-6xl lg:text-7xl"
+                style={{ fontFamily: "'Great Vibes', cursive" }}
+              >
+                {selectedDish.name}
+              </h1>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-gray-600">
+                {selectedDish.description}
+              </p>
+
+              {/* Price */}
+              <div className="mt-8 flex items-center gap-3">
+                <span className="text-3xl font-bold text-gray-900">
+                  {selectedDish.price}
+                </span>
+              </div>
+
+              {/* Buttons */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <button className="rounded-full bg-gradient-to-b from-[#ffffff] to-[#d9d9d9] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-gray-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_2px_4px_rgba(0,0,0,0.2)] transition-all duration-300 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_3px_6px_rgba(0,0,0,0.25)]">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Category Slider */}
@@ -173,7 +500,7 @@ export default function MenuPage() {
             style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           >
             {categories.map((cat) => {
-              const dishes = categoryDishes[cat] || featuredDishes;
+              const dishes = categoryDishes[cat] || mezzeDishes;
               return (
                 <div key={cat} className="w-full flex-shrink-0 p-6">
                   <div className="mb-4 flex items-center justify-between">
@@ -212,7 +539,7 @@ export default function MenuPage() {
                         </div>
 
                         {/* Select indicator */}
-                        <div className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-[#c94a5a] to-[#a93d4d] text-white shadow-lg transition group-hover:scale-110">
+                        <div className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#ffffff] to-[#d9d9d9] text-gray-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_2px_4px_rgba(0,0,0,0.2)] transition group-hover:scale-110 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),_0_3px_6px_rgba(0,0,0,0.25)]">
                           <svg
                             className="h-4 w-4"
                             fill="none"
@@ -236,36 +563,6 @@ export default function MenuPage() {
           </div>
         </div>
       </div>
-
-      {/* Back to home */}
-      <Link
-        href="/"
-        className="absolute left-6 top-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-white text-gray-900 shadow-md transition hover:shadow-lg"
-      >
-        <svg
-          className="block h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M10 19l-7-7m0 0l7-7m-7 7h18"
-          />
-        </svg>
-      </Link>
-
-      {/* Cart */}
-
-      <Link
-        href="/menu"
-        className="absolute right-6 top-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-white text-gray-900 shadow-md transition hover:shadow-lg"
-        aria-label="View cart"
-      >
-        <CartIcon />
-      </Link>
     </div>
   );
 }
