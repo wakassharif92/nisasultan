@@ -85,6 +85,7 @@ export default function Restaurants() {
   const [showTimingsModal, setShowTimingsModal] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const touchStartY = useRef<number>(0);
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
@@ -101,17 +102,49 @@ export default function Restaurants() {
       }
     };
 
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY.current = e.touches[0].clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (isScrolling) return;
+
+      const touchEndY = e.touches[0].clientY;
+      const deltaY = touchStartY.current - touchEndY;
+
+      // Only trigger scroll if swipe is significant enough (> 50px)
+      if (Math.abs(deltaY) > 50) {
+        e.preventDefault();
+
+        if (deltaY > 0) {
+          // Swipe up - scroll down
+          scrollToNext();
+        } else {
+          // Swipe down - scroll up
+          scrollToPrev();
+        }
+      }
+    };
+
     const container = containerRef.current;
     if (container) {
       container.addEventListener("wheel", handleWheel, { passive: false });
+      container.addEventListener("touchstart", handleTouchStart, {
+        passive: true,
+      });
+      container.addEventListener("touchmove", handleTouchMove, {
+        passive: false,
+      });
     }
 
     return () => {
       if (container) {
         container.removeEventListener("wheel", handleWheel);
+        container.removeEventListener("touchstart", handleTouchStart);
+        container.removeEventListener("touchmove", handleTouchMove);
       }
     };
-  }, [isScrolling]);
+  }, [isScrolling, currentIndex]);
 
   const scrollToNext = () => {
     if (isScrolling) return;
